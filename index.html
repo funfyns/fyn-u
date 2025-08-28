@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untukmu Yang Spesial!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div id="welcome-page" class="page">
+        <div class="modal">
+            <p>Masukkan Nama Kamu</p>
+            <input type="text" id="name-input" placeholder="Nama">
+            <button id="ok-btn">OK</button>
+        </div>
+    </div>
+
+    <div id="main-page" class="page hidden">
+        <div class="chat-container">
+            <div class="chat-profile">
+                <img src="Music/download (8).jpeg" alt="Panda Profile">
+                <p>Hai, <span id="nama-user"></span>✨</p>
+            </div>
+            
+            <div id="chat-messages" class="chat-box">
+                </div>
+
+            <div id="chat-buttons" class="chat-buttons-container hidden">
+                <button id="lanjut-btn" class="chat-button primary">Lanjut</button>
+                <div id="love-buttons-container" class="love-buttons hidden">
+                    <i class="fas fa-heart love-btn" data-love="1"></i>
+                    <i class="fas fa-heart love-btn" data-love="2"></i>
+                    <i class="fas fa-heart love-btn" data-love="3"></i>
+                    <i class="fas fa-heart love-btn" data-love="4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-popup" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div id="modal-text"></div>
+            <div id="modal-options" class="modal-buttons"></div>
+        </div>
+    </div>
+
+    <audio id="background-music" loop>
+        <source src="Music/Jamrud - Selamat Ulang Tahun (lyrics) - HalyRics Channel.mp3" type="audio/mpeg">
+        
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

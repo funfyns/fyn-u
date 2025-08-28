@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #8a2be2;
+    --secondary-color: #ffe4e1;
+    --background-color: #c7e9ed;
+    --text-color: #333;
+    --chat-bubble-color: rgba(255, 255, 255, 0.9);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    background-image: url('https://images.unsplash.com/photo-1620067333202-0e973e670d8a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHB1cnBsZSUyMGNpdHl8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.page {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+/* Modal Awal */
+.modal {
+    background-color: var(--chat-bubble-color);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.modal p {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin: 0 0 15px;
+}
+
+.modal input {
+    width: 80%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 1em;
+}
+
+.modal button {
+    padding: 10px 30px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.modal button:hover {
+    background-color: #6a1b9a;
+}
+
+/* Tampilan Chat */
+.chat-container {
+    background-color: var(--chat-bubble-color);
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    max-width: 400px;
+    width: 90%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.chat-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    animation: fadeInDown 1s ease-out;
+}
+
+.chat-profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    animation: floatAnim 3s infinite ease-in-out;
+}
+
+.chat-profile p {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: 10px;
+}
+
+.chat-box {
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    padding: 15px;
+    margin: 10px 0;
+    min-height: 100px;
+    overflow-y: auto;
+    transition: all 0.5s ease;
+    flex-grow: 1;
+}
+
+.chat-message {
+    padding: 10px 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    animation: messageIn 0.5s ease-out;
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.chat-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.chat-buttons-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    transition: opacity 0.5s ease;
+}
+
+.chat-button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.chat-button.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.chat-button:hover {
+    transform: scale(1.05);
+}
+
+.love-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.love-btn {
+    font-size: 2em;
+    color: #ccc;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.love-btn.clicked {
+    color: #ff4081;
+    transform: scale(1.2);
+}
+
+/* Modal Pop-up */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 350px;
+    animation: zoomIn 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.modal-content p {
+    font-size: 1.1em;
+    margin: 0 0 20px;
+}
+
+.modal-content button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0 5px;
+}
+
+.modal-content .modal-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.modal-content .mau-btn { background-color: #00e676; color: white; }
+.modal-content .mau-btn:hover { background-color: #00c853; }
+.modal-content .engga-btn { background-color: #ff1744; color: white; }
+.modal-content .engga-btn:hover { background-color: #d50000; }
+.modal-content .ok-btn { background-color: var(--primary-color); color: white; }
+
+/* Animasi */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatAnim {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes messageIn {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
